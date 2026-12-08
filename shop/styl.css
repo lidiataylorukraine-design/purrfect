@@ -1,0 +1,166 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #DDDDCF;
+    color: #492718;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+/* HEADER */
+
+header {
+    background-color: #582119;
+    color: #DDDDCF;
+    text-align: center;
+    padding: 55px 20px;
+}
+
+header h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #C7B89C;
+    font-size: 1.1rem;
+}
+
+header .darkenpls {
+    color: #DBA367;
+    font-size: 0.9rem;
+    margin-top: 8px;
+}
+
+/* NAVIGATION */
+
+nav {
+    background-color: #492718;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding: 16px;
+}
+
+nav a {
+    color: #DDDDCF;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #DBA367;
+}
+
+/* CATEGORIES */
+
+.categories {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 30px 15px;
+}
+
+.categories a {
+    background-color: #936645;
+    color: #DDDDCF;
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    transition: 0.3s;
+}
+
+.categories a:hover {
+    background-color: #582119;
+    transform: translateY(-3px);
+}
+
+/* PRODUCT SECTIONS */
+
+section[id] {
+    padding: 35px 5%;
+}
+
+section h2 {
+    color: #582119;
+    font-size: 2rem;
+    margin-bottom: 25px;
+}
+
+/* PRODUCT CARDS */
+
+#toys button,
+#food button,
+#accessories button,
+#furniture button {
+    background-color: #CDB0A1;
+    border: 2px solid #B07560;
+    border-radius: 15px;
+    padding: 15px;
+    margin: 10px;
+    width: 230px;
+    min-height: 270px;
+    color: #492718;
+    cursor: pointer;
+    vertical-align: top;
+    transition: 0.3s;
+}
+
+#toys button:hover,
+#food button:hover,
+#accessories button:hover,
+#furniture button:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 8px 18px rgba(73, 39, 24, 0.2);
+    background-color: #DBA367;
+}
+
+button img {
+    width: 100%;
+    height: 160px;
+    object-fit: contain;
+    border-radius: 10px;
+    margin-bottom: 12px;
+}
+
+button span {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: bold;
+}
+
+/* COMING SOON */
+
+section h2 + h2 {
+    color: #936645;
+    font-size: 1.2rem;
+    font-style: italic;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 2.2rem;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    #toys button,
+    #food button,
+    #accessories button,
+    #furniture button {
+        width: 100%;
+        margin: 10px 0;
+    }
+}
