@@ -50,3 +50,69 @@ document.querySelectorAll(".product").forEach(button => {
 });
 
 updateCartCounter();
+
+function renderCart() {
+    const container = document.getElementById("cart-items");
+    const totalElement = document.getElementById("cart-total");
+
+    if (!container || !totalElement) return;
+
+    container.innerHTML = "<h2>Cart items</h2>";
+
+    if (cart.length === 0) {
+        container.innerHTML += "<p>Your cart is empty!</p>";
+    }
+
+    cart.forEach(item => {
+        container.innerHTML += `
+            <div class="cart-item">
+                <img src="${item.image}" alt="${item.name}" width="100">
+                <h3>${item.name}</h3>
+                <p>${item.price}₴ × ${item.quantity}</p>
+
+                <button onclick="changeQuantity(${item.id}, -1)">−</button>
+                <button onclick="changeQuantity(${item.id}, 1)">+</button>
+                <button onclick="removeFromCart(${item.id})">Remove</button>
+            </div>
+        `;
+    });
+
+    const total = cart.reduce(
+        (sum, item) => sum + item.price * item.quantity,
+        0
+    );
+
+    totalElement.textContent = total;
+
+    updateCartCounter();
+}
+
+function changeQuantity(id, amount) {
+    const item = cart.find(item => item.id === id);
+
+    if (!item) return;
+
+    item.quantity += amount;
+
+    if (item.quantity <= 0) {
+        removeFromCart(id);
+        return;
+    }
+
+    saveCart();
+    renderCart();
+}
+
+function removeFromCart(id) {
+    cart = cart.filter(item => item.id !== id);
+
+    saveCart();
+    renderCart();
+}
+
+function clearCart() {
+    cart = [];
+
+    saveCart();
+    renderCart();
+}

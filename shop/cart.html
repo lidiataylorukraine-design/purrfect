@@ -1,0 +1,27 @@
+\<!DOCTYPE html>
+
+\<html lang="en"> \<head>     \<meta charset="UTF-8">     \<meta name="viewport" content="width=device-width, initial-scale=1.0">     \<link rel="stylesheet" href="styl.css">     \<title>Your cart | Purrfect\</title> \</head> \<body>
+
+\<header>     \<h1>Your shopping cart\</h1>     \<p>Review your future cat-related purchases.\</p> \</header>
+
+\<nav>     \<a href="../index.html">Home\</a>     \<a href="index.html">Shop\</a> \</nav>
+
+\<main>     \<section id="cart-items">         \<h2>Cart items\</h2>     \</section>
+
+
+<section>
+    <h2>Total: <span id="cart-total">0</span>₴</h2>
+    <button onclick="clearCart()">Clear cart</button>
+    <a href="checkout.html">Proceed to checkout</a>
+</section>
+
+
+</main>
+<script src="products.js"></script>
+
+<script src="app.js"></script>
+
+<script>     renderCart(); </script>
+
+</body>
+</html>
