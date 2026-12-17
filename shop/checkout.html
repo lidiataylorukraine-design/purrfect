@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styl.css">
+    <title>Checkout | Purrfect</title>
+</head>
+<body>
+
+<header>
+    <h1>Checkout</h1>
+    <p>Almost time to spoil your cat!</p>
+</header>
+
+<nav>
+    <a href="../index.html">Home</a>
+    <a href="index.html">Shop</a>
+    <a href="cart.html">Cart</a>
+</nav>
+
+<main class="checkout">
+
+    <section>
+        <h2>Your order</h2>
+        <div id="checkout-items"></div>
+        <h3>Total: <span id="checkout-total">0</span>₴</h3>
+    </section>
+
+    <section>
+        <h2>Customer details</h2>
+
+        <form id="checkout-form">
+
+            <label for="customer-name">Your name</label>
+            <input type="text" id="customer-name" required>
+
+            <label for="customer-contact">Contact phone</label>
+            <input type="tel" id="customer-contact" required>
+
+            <h3>Delivery method</h3>
+            <p>Pickup at post office only.</p>
+
+            <button type="submit">Place order</button>
+
+        </form>
+
+        <p id="checkout-message"></p>
+    </section>
+
+</main>
+
+<script src="checkout.js"></script>
+
+</body>
+</html>
