@@ -164,3 +164,47 @@ section h2 + h2 {
         margin: 10px 0;
     }
 }
+
+/* CHECKOUT */
+
+.checkout {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.checkout section {
+    background: #CDB0A1;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 15px;
+}
+
+.checkout input {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0 20px;
+    border: 1px solid #936645;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.checkout button {
+    background: #582119;
+    color: #DDDDCF;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.checkout button:hover {
+    background: #936645;
+}
+
+#checkout-message {
+    margin-top: 20px;
+    font-weight: bold;
+}
