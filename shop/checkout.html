@@ -3,54 +3,98 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purrfect - Checkout</title>
     <link rel="stylesheet" href="styl.css">
-    <title>Checkout | Purrfect</title>
 </head>
+
 <body>
 
 <header>
-    <h1>Checkout</h1>
-    <p>Almost time to spoil your cat!</p>
-</header>
+    <h1>Purrfect Checkout</h1>
 
-<nav>
-    <a href="../index.html">Home</a>
-    <a href="index.html">Shop</a>
-    <a href="cart.html">Cart</a>
-</nav>
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="index.html">Shop</a>
+        <a href="cart.html">Cart</a>
+    </nav>
+</header>
 
 <main class="checkout">
 
-    <section>
-        <h2>Your order</h2>
-        <div id="checkout-items"></div>
-        <h3>Total: <span id="checkout-total">0</span>₴</h3>
-    </section>
+    <h2>Your order</h2>
 
-    <section>
-        <h2>Customer details</h2>
+    <div id="checkout-items"></div>
 
-        <form id="checkout-form">
+    <h3>Total: <span id="checkout-total">0 UAH</span></h3>
 
-            <label for="customer-name">Your name</label>
-            <input type="text" id="customer-name" required>
+    <h2>Customer information</h2>
 
-            <label for="customer-contact">Contact phone</label>
-            <input type="tel" id="customer-contact" required>
+    <form id="checkout-form">
 
-            <h3>Delivery method</h3>
-            <p>Pickup at post office only.</p>
+        <label for="customer-name">Full name:</label>
+        <input
+            type="text"
+            id="customer-name"
+            name="customer-name"
+            required
+        >
 
-            <button type="submit">Place order</button>
+        <label for="customer-contact">Phone number:</label>
+        <input
+            type="tel"
+            id="customer-contact"
+            name="customer-contact"
+            placeholder="+380..."
+            required
+        >
 
-        </form>
+        <h2>Delivery information</h2>
 
-        <p id="checkout-message"></p>
-    </section>
+        <label for="delivery-service">Delivery service:</label>
+
+        <select id="delivery-service" name="delivery-service" required>
+            <option value="">Choose delivery service</option>
+            <option value="Nova Poshta">Nova Poshta</option>
+            <option value="Ukrposhta">Ukrposhta</option>
+        </select>
+
+        <label for="delivery-city">City / settlement:</label>
+        <input
+            type="text"
+            id="delivery-city"
+            name="delivery-city"
+            placeholder="Your city"
+            required
+        >
+
+        <label for="delivery-branch">Post office / branch number:</label>
+        <input
+            type="text"
+            id="delivery-branch"
+            name="delivery-branch"
+            placeholder="For example: Branch 15"
+            required
+        >
+
+        <label for="order-comment">Additional comments (optional):</label>
+        <textarea
+            id="order-comment"
+            name="order-comment"
+            rows="3"
+        ></textarea>
+
+        <p>Shipping costs are not included in the product total.</p>
+
+        <button type="submit">Place order</button>
+
+    </form>
+
+    <p id="checkout-message"></p>
 
 </main>
 
-<script src="checkout.js"></script>
 <script src="products.js"></script>
+<script src="checkout.js"></script>
+
 </body>
 </html>
