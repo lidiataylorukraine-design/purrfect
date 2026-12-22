@@ -133,3 +133,9 @@ form.addEventListener("submit", async function(event) {
 });
 
 displayOrder();
+
+function main() {
+  return 'Hello, World!';
+}
+
+main();
