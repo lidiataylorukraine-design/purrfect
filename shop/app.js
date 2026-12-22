@@ -4,6 +4,7 @@ function saveCart() {
     localStorage.setItem("purrfect-cart", JSON.stringify(cart));
 }
 
+
 function addToCart(productId) {
     const product = products.find(p => p.id === productId);
 
@@ -26,8 +27,23 @@ function addToCart(productId) {
     saveCart();
     updateCartCounter();
 
+    // Google Analytics
+    if (typeof gtag === "function") {
+        gtag('event', 'add_to_cart', {
+            currency: 'UAH',
+            value: product.price,
+            items: [{
+                item_id: String(product.id),
+                item_name: product.name,
+                price: product.price,
+                quantity: 1
+            }]
+        });
+    }
+
     alert(`${product.name} added to cart!`);
 }
+
 
 function updateCartCounter() {
     const counter = document.getElementById("cart-counter");
@@ -40,6 +56,19 @@ function updateCartCounter() {
     );
 
     counter.textContent = totalItems;
+
+    if (typeof gtag === "function" && cart.length > 0) {
+    gtag('event', 'view_cart', {
+        currency: 'UAH',
+        value: total,
+        items: cart.map(item => ({
+            item_id: String(item.id),
+            item_name: item.name,
+            price: item.price,
+            quantity: item.quantity
+        }))
+    });
+}
 }
 
 document.querySelectorAll(".product").forEach(button => {

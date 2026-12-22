@@ -1,3 +1,4 @@
+
 const form = document.getElementById("checkout-form");
 const itemsContainer = document.getElementById("checkout-items");
 const totalElement = document.getElementById("checkout-total");
@@ -9,6 +10,15 @@ function getTotal() {
     return cart.reduce((sum, item) => {
         return sum + Number(item.price) * (Number(item.quantity) || 1);
     }, 0);
+}
+
+function getAnalyticsItems() {
+    return cart.map(item => ({
+        item_id: String(item.id),
+        item_name: item.name || item.title || "Product",
+        price: Number(item.price) || 0,
+        quantity: Number(item.quantity) || 1
+    }));
 }
 
 function displayOrder() {
@@ -34,6 +44,15 @@ function displayOrder() {
     });
 
     totalElement.textContent = `${getTotal()} UAH`;
+}
+
+// Track checkout initiation
+if (cart.length > 0 && typeof gtag === "function") {
+    gtag("event", "begin_checkout", {
+        currency: "UAH",
+        value: getTotal(),
+        items: getAnalyticsItems()
+    });
 }
 
 form.addEventListener("submit", async function(event) {
@@ -77,6 +96,18 @@ form.addEventListener("submit", async function(event) {
         });
 
         if (response.ok) {
+            const transactionId = crypto.randomUUID();
+
+            // Track successful order
+            if (typeof gtag === "function") {
+                gtag("event", "purchase", {
+                    transaction_id: transactionId,
+                    currency: "UAH",
+                    value: getTotal(),
+                    items: getAnalyticsItems()
+                });
+            }
+
             localStorage.removeItem("purrfect-cart");
 
             message.textContent =

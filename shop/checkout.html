@@ -94,6 +94,28 @@
 </main>
 
 <script src="products.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const cart = JSON.parse(localStorage.getItem("purrfect-cart")) || [];
+
+    if (typeof gtag === "function" && cart.length > 0) {
+        const total = cart.reduce(
+            (sum, item) => sum + item.price * item.quantity, 0
+        );
+
+        gtag('event', 'begin_checkout', {
+            currency: 'UAH',
+            value: total,
+            items: cart.map(item => ({
+                item_id: String(item.id),
+                item_name: item.name,
+                price: item.price,
+                quantity: item.quantity
+            }))
+        });
+    }
+});
+</script>
 <script src="checkout.js"></script>
 
 </body>
